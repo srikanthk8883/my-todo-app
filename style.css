@@ -1,0 +1,274 @@
+/* ================================
+   GLOBAL RESET & BASE STYLES
+   ================================ */
+
+/* Remove default browser spacing and use a consistent box model */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Set the overall page font and background */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ================================
+   MAIN CONTAINER
+   ================================ */
+
+.container {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 550px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================
+   HEADER
+   ================================ */
+
+h1 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #888;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+
+/* ================================
+   INPUT AREA
+   ================================ */
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+/* Input glows purple when clicked */
+.input-area input:focus {
+  border-color: #667eea;
+}
+
+.input-area button {
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+/* Button lifts up when hovered */
+.input-area button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.input-area button:active {
+  transform: translateY(0);
+}
+
+/* ================================
+   TASK STATS BAR
+   ================================ */
+
+.task-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+#taskCount {
+  font-size: 0.9rem;
+  color: #888;
+  font-weight: 500;
+}
+
+#clearBtn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+#clearBtn:hover {
+  background: #fdecea;
+}
+
+/* ================================
+   TASK LIST
+   ================================ */
+
+#taskList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Each individual task item */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #f8f9ff;
+  border: 2px solid #e8e8f0;
+  border-radius: 10px;
+  transition: all 0.3s;
+  animation: slideIn 0.3s ease;
+}
+
+/* Task slides in when added */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-item:hover {
+  border-color: #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+/* Completed task looks faded and crossed out */
+.task-item.completed {
+  background: #f0f0f0;
+  border-color: #ddd;
+  opacity: 0.7;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* The checkbox circle */
+.task-checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  background: white;
+}
+
+.task-checkbox:hover {
+  border-color: #667eea;
+}
+
+/* Checkbox turns green with checkmark when task is done */
+.task-item.completed .task-checkbox {
+  background: #2ecc71;
+  border-color: #2ecc71;
+  color: white;
+}
+
+.task-checkbox::after {
+  content: '✓';
+  font-size: 13px;
+  opacity: 0;
+  color: white;
+  font-weight: bold;
+}
+
+.task-item.completed .task-checkbox::after {
+  opacity: 1;
+}
+
+/* Task text */
+.task-text {
+  flex: 1;
+  font-size: 1rem;
+  color: #333;
+  word-break: break-word;
+}
+
+/* Delete button (×) on each task */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: #e74c3c;
+  background: #fdecea;
+}
+
+/* ================================
+   EMPTY STATE
+   ================================ */
+
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: #bbb;
+  font-size: 1rem;
+  display: none;
+}
+/* ================================
+   SHAKE ANIMATION (for empty input)
+   ================================ */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(6px); }
+}

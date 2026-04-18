@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My To-Do App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- MAIN CONTAINER - wraps everything -->
+    <div class="container">
+
+      <!-- APP HEADER -->
+      <h1>📝 My To-Do List</h1>
+      <p class="subtitle">Stay organized, one task at a time.</p>
+
+      <!-- INPUT AREA - where user types a new task -->
+      <div class="input-area">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Add a new task..."
+          maxlength="100"
+        />
+        <button id="addBtn">Add Task</button>
+      </div>
+
+      <!-- TASK COUNTER -->
+      <div class="task-stats">
+        <span id="taskCount">0 tasks remaining</span>
+        <button id="clearBtn">Clear Completed</button>
+      </div>
+
+      <!-- TASK LIST - tasks appear here dynamically -->
+      <ul id="taskList"></ul>
+
+      <!-- EMPTY STATE MESSAGE -->
+      <div class="empty-state" id="emptyState">
+        <p>🎉 No tasks yet! Add one above.</p>
+      </div>
+
+    </div>
+
+    <!-- Link to our JavaScript file - always at the bottom -->
+    <script src="script.js"></script>
+  </body>
+</html>
